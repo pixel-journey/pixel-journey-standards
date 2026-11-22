@@ -4,6 +4,8 @@
 
 *Part of the Pixel Journey Standards Codex*
 
+For educational repositories, also use the [Academic Readiness Scorecard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md) and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
+
 ---
 
 ## How to Use This Scorecard

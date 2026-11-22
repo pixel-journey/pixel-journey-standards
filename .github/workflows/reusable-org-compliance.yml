@@ -1,0 +1,42 @@
+name: Reusable org compliance
+
+on:
+  workflow_call:
+    inputs:
+      ban_private_banner:
+        description: Fail if README.md still says Private during development
+        type: boolean
+        default: true
+      require_license:
+        description: Fail if LICENSE is missing
+        type: boolean
+        default: true
+
+jobs:
+  compliance:
+    name: LICENSE and stale-banner check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require a LICENSE file
+        if: inputs.require_license
+        run: |
+          test -f LICENSE
+          grep -q "Permission is hereby granted" LICENSE
+
+      - name: Ban the stale private banner on the public README
+        if: inputs.ban_private_banner
+        run: |
+          if [ -f README.md ] && grep -q "Private during development" README.md; then
+            echo "README.md still says Private during development"
+            exit 1
+          fi
+
+      - name: Flag known hallucinated WharfKit strings in the README only
+        run: |
+          if [ -f README.md ] && grep -E -n '@wharfkit/react|Session\.restore\(' README.md; then
+            echo "README.md names a WharfKit API that does not exist. Use SessionKit.restore and @wharfkit/web-renderer."
+            exit 1
+          fi
+          echo "compliance ok"

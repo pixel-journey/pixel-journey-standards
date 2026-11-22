@@ -6,6 +6,8 @@
 
 For educational repositories, also use the [Academic Readiness Scorecard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md) and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
 
+Reusable callers: [.github/workflows/reusable-org-compliance.yml](../../.github/workflows/reusable-org-compliance.yml). Alcor v3 and bridge scope: [ALCOR-API-AND-BRIDGE.md](ALCOR-API-AND-BRIDGE.md).
+
 ---
 
 ## How to Use This Scorecard

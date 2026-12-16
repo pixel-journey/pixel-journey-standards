@@ -1,72 +1,62 @@
 # pixel-journey-standards
 
-**The Official Pixel Journey Standards Codex**  
-*Defining & Upholding the Highest Levels of Excellence Across the Entire Px Ecosystem*
+**The Official Pixel Journey Standards Codex**
 
-> **Version**: v0.95 — Comprehensive & Highly Integrated Foundation  
-> **Status**: Ready for active use  
-> **Purpose**: The single source of truth for what "Px Brand Standards & Levels of Excellence" means.
+*Defining and upholding the bar across the Px ecosystem*
+
+> **Version**: v1.0 — DTU pedagogical spine, entropy assurance levels, dependency denylist
+> **Status**: Active
+> **Purpose**: The source of truth for what "Px standards" means.
 
 ---
 
 ## Vision
 
-Pixel Journey blends serious Web3 engineering with joyful retro pixel culture. This codex ensures every package, dApp, template, educational blueprint, and piece of content meets a consistently elite bar in strategy, code quality, documentation, educational value, UI/UX, security, and alignment with our principles.
+Pixel Journey blends Web3 engineering with retro pixel culture. This codex keeps packages, dApps, templates, and educational labs consistent in strategy, code, documentation, security, and honesty about what a pattern does not guarantee.
 
 ---
 
 ## How to Use This Codex
 
-**Quick Start**:
-1. Read the Core Principles in this README.
-2. Use `standards/README.md` as the main index.
-3. Keep `standards/px-work-checklist.md` and `standards/px-standards-at-a-glance.md` open while working.
-4. Before PRs/releases, use the `repo-readiness-scorecard.md`.
+1. Read the core principles below.
+2. Use `standards/README.md` as the index.
+3. Keep `standards/px-work-checklist.md` open while working.
+4. Before a PR, score `standards/quality-gates/repo-readiness-scorecard.md` (including the release blockers).
+5. For a quest, also use `standards/educational-blueprints/educational-rigor-and-dtu-bar.md`.
 
-See `standards/using-the-standards.md` and `standards/ai-agent-workflow-guide.md` for detailed workflows.
-
----
-
-## Core Architectural Principles (Current Era)
-
-**1. Existing Public Primitives First** — Build excellent UI/UX and client-side systems on top of public WAX/Antelope infrastructure.
-**2. Client-Side State & Local-First** — Hyperion + encrypted local storage as source of truth.
-**3. On-Chain Entropy** — TX hash + block header derivation for verifiable mechanics.
-
-Future custom contracts will meet a high bar.
+See `standards/using-the-standards.md` and `standards/ai-agent-workflow-guide.md`.
 
 ---
 
-## What’s in This Repo
+## Core Architectural Principles
 
-- **Strategy & Patterns**: Strong strategic direction + 8+ concrete implementation patterns
-- **UI/UX Design**: Very comprehensive pillar (9 documents)
-- **Marketing, Press & Graphics**: Solid pillar (5 documents)
-- **Scaffolds & Boilerplates**: Dedicated alignment section with templates repo (4 documents)
-- **Educational Blueprints**: Quality standards for the blueprint catalog
-- **Engineering Foundations**: Testing, Versioning, Documentation, Observability, Security Review
-- **Quality Tools**: Scorecard, daily checklist, PR template, AI self-audit checklist
-- **Rules**: Monorepo, documentation, and UI/UX standards
-- **Education & Ecosystem**: WAX concepts, ecosystem integration, glossary, and roadmap
+**1. Existing Public Primitives First** — Build on public WAX/Antelope infrastructure before a custom contract.
 
-See `standards/README.md` for the full indexed list.
+**2. Client-Side State and Local-First** — Hyperion plus encrypted local storage for UX state. Client-side state is not consensus-enforced custody.
+
+**3. On-Chain Entropy, by assurance level** — A transaction id plus a finalized block header is a social pairing seed (anyone can recompute it; the sender can still retry). P2P matches that both sides can withhold need commit-reveal. Value-bearing drops need `orng.wax` on WAX, or that chain's published oracle. A tx id is never an MPC nonce.
+
+Future custom contracts still meet `standards/web3-onchain/future-custom-contracts-decision-framework.md`.
 
 ---
 
-## Current Status
+## What v1.0 adds
 
-The foundation is comprehensive, well-integrated, and ready for active use. We have built a mature standards codex with deep coverage of UI/UX, strong alignment with the templates and blueprint catalog repositories, and solid foundational standards for testing, versioning, documentation, observability, and security.
+- Four-tier pedagogy (Tier 0–3) and the DTU rigor bar, including the map from external "Tier 1–4" labels.
+- Diátaxis separation and the AI verification policy.
+- A release-blocking denylist: no new `eosjs`, `anchor-link`, UAL, or unscoped `atomicassets` dependency.
+- Entropy copy that no longer calls a tx-hash seed unmanipulable prize randomness.
 
-This codex is ready to actively improve quality and consistency across Px development, templates, and educational blueprints.
-
----
-
-## Next Evolution
-
-The codex will continue to evolve through real usage, application on Px repos and templates, and contributions that raise clarity, actionability, or educational value.
+Not in this version bump: refreshed template knowledge banks, gitbook multi-chain chapters, and design-system token export. Those stay on the roadmap.
 
 ---
 
-*Built for the Pixel Journey organization and the broader WAX/Antelope ecosystem.*
+## What's in this repo
 
-**Px Standards v0.95 — Comprehensive & Highly Integrated Foundation.**
+Strategy, UI/UX, marketing, scaffolds, educational blueprints, engineering foundations, quality tools, and ecosystem notes. The index is `standards/README.md`.
+
+---
+
+*Built for the Pixel Journey organization and the broader Antelope ecosystem.*
+
+**Px Standards v1.0**

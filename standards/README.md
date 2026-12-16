@@ -6,7 +6,7 @@ This folder contains the core standards, rules, patterns, and guidance that defi
 
 The codex is designed to be practical and actionable for both human developers and AI agents working on Px projects, templates, and educational blueprints.
 
-Do not name a university, faculty, or accreditation body anywhere in this tree. Tier labels are a depth scale, not an affiliation.
+Builders, teachers, researchers, and people showcasing a pattern are all in scope. Do not claim Pixel Journey belongs to a school. See `educational-blueprints/WHO-THESE-REPOS-ARE-FOR.md`.
 
 ---
 
@@ -65,10 +65,11 @@ The standards are organized into clear pillars. Start with the documents most re
 - `scaffolds-and-boilerplates/common-template-anti-patterns.md` — Common mistakes to avoid when building templates
 
 ### 8. Educational Blueprints (Alignment with Blueprint Catalog)
+- `educational-blueprints/WHO-THESE-REPOS-ARE-FOR.md` — Builders, teachers, research, showcase, and agents
+- `educational-blueprints/FOR-UNIVERSITY-INSTRUCTORS.md` — How to teach an hour with a lab, including a course you already run
 - `educational-blueprints/educational-blueprint-quality-standards.md` — Quality bar for educational blueprints in the catalog
 - `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md` — Bloom 4-tier learning model and readiness scorecard
 - `educational-blueprints/educational-rigor-bar.md` — Module checklist, tier-number map, and dependency gate
-- `educational-blueprints/FOR-INSTRUCTORS.md` — How to use a lab when teaching. No school affiliation.
 - `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md` — Strict separation of Tutorial / How-to / Reference / Explanation
 - `educational-blueprints/AI-VERIFICATION-POLICY.md` — Deterministic verification rules for LLM-generated claims
 
@@ -121,11 +122,16 @@ The standards are organized into clear pillars. Start with the documents most re
 - `scaffolds-and-boilerplates/recommended-template-structure.md`
 
 **Working on Educational Blueprints?** Prioritize:
+- `educational-blueprints/WHO-THESE-REPOS-ARE-FOR.md`
 - `educational-blueprints/educational-rigor-bar.md`
 - `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md`
 - `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md`
 - `educational-blueprints/AI-VERIFICATION-POLICY.md`
 - `quality-gates/repo-readiness-scorecard.md`
+
+**Teaching, researching, or showcasing a lab?** Prioritize:
+- `educational-blueprints/WHO-THESE-REPOS-ARE-FOR.md`
+- `educational-blueprints/FOR-UNIVERSITY-INSTRUCTORS.md`
 
 **Using AI Agents Heavily?** Prioritize:
 - `ai-agent-workflow-guide.md`

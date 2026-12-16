@@ -64,6 +64,9 @@ The standards are organized into clear pillars. Start with the documents most re
 
 ### 8. Educational Blueprints (Alignment with Blueprint Catalog)
 - `educational-blueprints/educational-blueprint-quality-standards.md` — Quality bar for educational blueprints in the catalog
+- `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md` — DTU/CDIO + Bloom 4-tier learning model and Academic Readiness Scorecard
+- `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md` — Strict separation of Tutorial / How-to / Reference / Explanation
+- `educational-blueprints/AI-VERIFICATION-POLICY.md` — Deterministic verification rules for LLM-generated claims
 
 ### 9. AI-Assisted Development
 - `ai-agent-workflow-guide.md` — How to effectively use the codex with AI agents (includes guidance on using prompts from templates repo)
@@ -102,6 +105,7 @@ The standards are organized into clear pillars. Start with the documents most re
 - `ai-agent-workflow-guide.md`
 - `templates/ai-agent-self-audit-checklist.md`
 - `px-work-checklist.md`
+- `educational-blueprints/AI-VERIFICATION-POLICY.md`
 
 **Focusing on UI/UX Quality?** Prioritize:
 - `ui-ux-design/visual-language-aesthetic-guidelines.md`
@@ -121,6 +125,9 @@ The standards are organized into clear pillars. Start with the documents most re
 
 **Working with Educational Blueprints?** Prioritize:
 - `educational-blueprints/educational-blueprint-quality-standards.md`
+- `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md`
+- `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md`
+- `educational-blueprints/AI-VERIFICATION-POLICY.md`
 
 **Before any PR or Release**:
 - Run `repo-readiness-scorecard.md`

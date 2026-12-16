@@ -4,7 +4,7 @@
 
 *Part of the Pixel Journey Standards Codex*
 
-For educational repositories, also use the [Academic Readiness Scorecard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md), the [DTU rigor bar](../educational-blueprints/educational-rigor-and-dtu-bar.md), and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
+For educational repositories, also use the [readiness scorecard in the pedagogy standard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md), the [educational rigor bar](../educational-blueprints/educational-rigor-bar.md), and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
 
 Reusable callers: [.github/workflows/reusable-org-compliance.yml](../../.github/workflows/reusable-org-compliance.yml). Alcor v3 and bridge scope: [ALCOR-API-AND-BRIDGE.md](ALCOR-API-AND-BRIDGE.md).
 
@@ -35,6 +35,7 @@ Any one of these blocks a public release even if the numeric score is 100:
 | --- | --- |
 | License | No root `LICENSE` (MIT or Apache-2.0) |
 | Honesty | README claims mainnet threshold signing, live broadcast, or a private-preview status that is no longer true |
+| Affiliation | Copy names a university, faculty, or accreditation body as if Pixel Journey is affiliated with it |
 | Dependency denylist | `package.json` or `Cargo.toml` newly depends on `eosjs`, `anchor-link`, `ual` / universal-authenticator-library, or the unscoped npm package `atomicassets` |
 | Invented SDK | A doc names a package or method that is not imported and not in the lockfile |
 | Entropy overclaim | Copy says a transaction hash or `orng.wax` output is an MPC nonce, or that TX-plus-block entropy is safe for value-bearing prizes |

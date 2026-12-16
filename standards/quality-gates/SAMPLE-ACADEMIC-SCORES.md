@@ -1,4 +1,4 @@
-# Sample scores against the academic readiness scorecard
+# Sample scores against the readiness scorecard
 
 Scored 2026-11-22 against five public educational repositories. Points out of 100.
 
@@ -10,4 +10,4 @@ Scored 2026-11-22 against five public educational repositories. Points out of 10
 | [wax-drops-and-pack-opening-experience](https://github.com/pixel-journey/wax-drops-and-pack-opening-experience) | 70 | Use-case count locked at 2. Catalog delinked. |
 | [wax-blend-economy-simulator](https://github.com/pixel-journey/wax-blend-economy-simulator) | 55 | Description was still "Private during development" until cleaned. Needs a locked probability table. |
 
-A score under 60 is not ready for a university assignment.
+A score under 60 is not ready to hand someone as a finished teaching lab.

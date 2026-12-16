@@ -4,7 +4,7 @@
 
 *Defining and upholding the bar across the Px ecosystem*
 
-> **Version**: v1.0 — DTU pedagogical spine, entropy assurance levels, dependency denylist
+> **Version**: v1.0 — pedagogical spine, entropy assurance levels, dependency denylist
 > **Status**: Active
 > **Purpose**: The source of truth for what "Px standards" means.
 
@@ -22,7 +22,7 @@ Pixel Journey blends Web3 engineering with retro pixel culture. This codex keeps
 2. Use `standards/README.md` as the index.
 3. Keep `standards/px-work-checklist.md` open while working.
 4. Before a PR, score `standards/quality-gates/repo-readiness-scorecard.md` (including the release blockers).
-5. For a quest, also use `standards/educational-blueprints/educational-rigor-and-dtu-bar.md`.
+5. For a quest, also use `standards/educational-blueprints/educational-rigor-bar.md`.
 
 See `standards/using-the-standards.md` and `standards/ai-agent-workflow-guide.md`.
 
@@ -42,12 +42,14 @@ Future custom contracts still meet `standards/web3-onchain/future-custom-contrac
 
 ## What v1.0 adds
 
-- Four-tier pedagogy (Tier 0–3) and the DTU rigor bar, including the map from external "Tier 1–4" labels.
+- Four-tier pedagogy (Tier 0–3) and the educational rigor bar, including the map from external "Tier 1–4" labels.
 - Diátaxis separation and the AI verification policy.
 - A release-blocking denylist: no new `eosjs`, `anchor-link`, UAL, or unscoped `atomicassets` dependency.
 - Entropy copy that no longer calls a tx-hash seed unmanipulable prize randomness.
 
 Not in this version bump: refreshed template knowledge banks, gitbook multi-chain chapters, and design-system token export. Those stay on the roadmap.
+
+Do not name a university in this codex or in a public quest. The tier labels are a depth scale, not an affiliation.
 
 ---
 

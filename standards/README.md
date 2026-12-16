@@ -18,7 +18,7 @@ The standards are organized into clear pillars. Start with the documents most re
 - `web3-onchain/future-custom-contracts-decision-framework.md` — When and how custom contracts might make sense in the future
 
 ### 2. Concrete Implementation Patterns
-- `web3-onchain/verifiable-onchain-entropy-patterns.md` — Provably fair randomness using TX + block headers
+- `web3-onchain/verifiable-onchain-entropy-patterns.md` — Three assurance levels: social TX+block seed, commit-reveal, value-bearing oracle
 - `engineering/recommended-hyperion-wharfkit-patterns.md` — Data fetching and wallet interaction patterns
 - `engineering/recommended-state-management-patterns.md` — TanStack Query + Zustand best practices
 - `engineering/recommended-error-handling-patterns.md` — Loading, error, and optimistic UI patterns
@@ -30,7 +30,7 @@ The standards are organized into clear pillars. Start with the documents most re
 - `engineering/security-review-and-hardening-standards.md` — Security review processes and application hardening
 
 ### 3. Quality & Daily Tools
-- `quality-gates/repo-readiness-scorecard.md` — The primary quality gate (target ≥ 85/100)
+- `quality-gates/repo-readiness-scorecard.md` — The primary quality gate (target ≥ 85/100) plus release blockers
 - `px-work-checklist.md` — Daily working checklist for new work and PRs
 - `using-the-standards.md` — How humans and AI agents should apply the codex
 
@@ -65,11 +65,12 @@ The standards are organized into clear pillars. Start with the documents most re
 ### 8. Educational Blueprints (Alignment with Blueprint Catalog)
 - `educational-blueprints/educational-blueprint-quality-standards.md` — Quality bar for educational blueprints in the catalog
 - `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md` — DTU/CDIO + Bloom 4-tier learning model and Academic Readiness Scorecard
+- `educational-blueprints/educational-rigor-and-dtu-bar.md` — Module checklist, tier-number map, and dependency gate
 - `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md` — Strict separation of Tutorial / How-to / Reference / Explanation
 - `educational-blueprints/AI-VERIFICATION-POLICY.md` — Deterministic verification rules for LLM-generated claims
 
 ### 9. AI-Assisted Development
-- `ai-agent-workflow-guide.md` — How to effectively use the codex with AI agents (includes guidance on using prompts from templates repo)
+- `ai-agent-workflow-guide.md` — Pre-flight overlap check, then how to apply the codex with AI agents
 - `templates/ai-agent-self-audit-checklist.md` — Self-audit checklist for AI-generated work
 
 ### 10. Education & Onboarding
@@ -95,42 +96,20 @@ The standards are organized into clear pillars. Start with the documents most re
 3. `using-the-standards.md`
 4. `px-work-checklist.md`
 
-**Working on PxPackages / Monorepo?** Prioritize:
-- `monorepo-pxpackages-rules.md`
-- `ui-ux-design/design-system-alignment.md`
-- `documentation/every-folder-readme-rule.md`
-- `repo-readiness-scorecard.md`
-
-**Using AI Agents Heavily?** Prioritize:
-- `ai-agent-workflow-guide.md`
-- `templates/ai-agent-self-audit-checklist.md`
-- `px-work-checklist.md`
-- `educational-blueprints/AI-VERIFICATION-POLICY.md`
-
-**Focusing on UI/UX Quality?** Prioritize:
-- `ui-ux-design/visual-language-aesthetic-guidelines.md`
-- `ui-ux-design/component-usage-standards.md`
-- `ui-ux-design/motion-animation-haptics-standards.md`
-
-**Working on Marketing, Press, or Graphics?** Prioritize:
-- `marketing-press-graphics/visual-asset-and-graphics-standards.md`
-- `marketing-press-graphics/brand-voice-and-messaging-standards.md`
-- `marketing-press-graphics/press-kit-and-media-standards.md`
-- `marketing-press-graphics/social-media-community-content-standards.md`
-
-**Working with Templates / Scaffolds?** Prioritize:
-- `scaffolds-and-boilerplates/standards-for-templates-and-scaffolds.md`
-- `scaffolds-and-boilerplates/template-contribution-standards.md`
-- `scaffolds-and-boilerplates/recommended-template-structure.md`
-
-**Working with Educational Blueprints?** Prioritize:
-- `educational-blueprints/educational-blueprint-quality-standards.md`
+**Working on Educational Blueprints?** Prioritize:
+- `educational-blueprints/educational-rigor-and-dtu-bar.md`
 - `educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md`
 - `educational-blueprints/DIATAXIS-DOCUMENTATION-SPEC.md`
 - `educational-blueprints/AI-VERIFICATION-POLICY.md`
+- `quality-gates/repo-readiness-scorecard.md`
+
+**Using AI Agents Heavily?** Prioritize:
+- `ai-agent-workflow-guide.md`
+- `quality-gates/AI-VERIFICATION-POLICY.md`
+- `px-work-checklist.md`
 
 **Before any PR or Release**:
-- Run `repo-readiness-scorecard.md`
+- Run `repo-readiness-scorecard.md` (score and release blockers)
 - Use `px-work-checklist.md`
 
 ---
@@ -139,8 +118,6 @@ The standards are organized into clear pillars. Start with the documents most re
 
 Improvements are welcome. Use the `standards-proposal` issue template when suggesting changes. Focus on clarity, actionability, and educational value.
 
-This section evolves alongside PxPackages, beta portals, and the broader ecosystem.
-
 ---
 
-*Part of the Pixel Journey Standards Codex — Built to raise the bar for everyone.*
+*Part of the Pixel Journey Standards Codex.*

@@ -2,7 +2,9 @@
 
 **Normative learning tiers for every educational repository in pixel-journey.**
 
-Depth follows Bloom's ladder: remember, understand, apply, analyze, evaluate, create. The tiers describe how deep a lab goes. They are not a degree and not an affiliation with any university. Do not name a university, faculty, or accreditation body in a public Pixel Journey repository.
+Depth follows Bloom's ladder: remember, understand, apply, analyze, evaluate, create. The tiers describe how deep a lab goes. They are not a degree.
+
+Pixel Journey is not a school and is not affiliated with one. Builders, teachers, researchers, and people showcasing a pattern are all in scope. See [WHO-THESE-REPOS-ARE-FOR.md](WHO-THESE-REPOS-ARE-FOR.md). Do not claim a named institution accredits, reviews, or employs this work.
 
 ## The four tiers
 
@@ -28,7 +30,7 @@ A repository may stop at Tier 1. It must not claim Tier 2 without a threat model
 - A public branch must not contain a construction-sign marker in a heading or a status line.
 - A score of 79 is not "high or critical." The boundary is exact.
 - A test that only says `toBeGreaterThan` is not finished.
-- Do not name an external institution as if Pixel Journey teaches under it or was reviewed by it.
+- Do not claim an external institution teaches this material under its name, or that it reviewed the repository.
 
 ## Readiness scorecard (0–100)
 
@@ -44,6 +46,6 @@ A repository may stop at Tier 1. It must not claim Tier 2 without a threat model
 | Primary source cited for any protocol claim | 10 |
 | No "Private during development" on a public branch | 5 |
 
-A repo under 60 is not ready to hand someone as a finished teaching lab. A repo under 40 is not ready to be public.
+A repo under 60 is not ready to hand someone as a finished exercise. A repo under 40 is not ready to be public.
 
-See also [educational-rigor-bar.md](educational-rigor-bar.md).
+See also [educational-rigor-bar.md](educational-rigor-bar.md) and [FOR-UNIVERSITY-INSTRUCTORS.md](FOR-UNIVERSITY-INSTRUCTORS.md).

@@ -37,6 +37,9 @@ Every educational blueprint should meet the following standards:
 - Uses recommended patterns from the standards codex (state management, error handling, verifiable mechanics, etc.).
 - Respects UI/UX standards when building interfaces (Design System, motion, component usage, accessibility, etc.).
 - Follows documentation and versioning standards.
+- Declares learning tiers per [PEDAGOGY-4-TIER-STANDARD.md](PEDAGOGY-4-TIER-STANDARD.md).
+- Separates Tutorial / How-to / Reference / Explanation per [DIATAXIS-DOCUMENTATION-SPEC.md](DIATAXIS-DOCUMENTATION-SPEC.md).
+- Verifies every LLM-generated package, method, RPC, and formula per [AI-VERIFICATION-POLICY.md](AI-VERIFICATION-POLICY.md).
 
 ### 2. Educational Clarity
 
@@ -45,6 +48,7 @@ Every educational blueprint should meet the following standards:
 - Includes realistic usage examples and common customization paths.
 - Highlights important patterns, anti-patterns, and gotchas.
 - Uses clear, scannable documentation (good headings, bullet points, code examples).
+- Provides a progressive disclosure path so a Tier 0 reader is not forced through Tier 2 math.
 
 ### 3. Code Quality
 
@@ -59,6 +63,7 @@ Every educational blueprint should meet the following standards:
 - Clear "Getting Started" and customization sections.
 - Architecture Decision Records (ADRs) or equivalent explanations for significant choices.
 - In-code comments that explain *why*, especially for non-obvious logic.
+- YAML frontmatter (`doc_type`, `tier`, `last_verified`) on educational Markdown files.
 
 ### 5. Visual & UX Consistency (when applicable)
 - All UI follows the Px Design System and visual language.
@@ -69,6 +74,7 @@ Every educational blueprint should meet the following standards:
 ### 6. Security & Self-Custody Awareness
 - Demonstrates secure patterns (especially around keys, signing, and sensitive data).
 - Clearly communicates security assumptions and best practices.
+- Keeps honesty banners (no unaudited mainnet signing, no private-key exposure) intact.
 
 ---
 
@@ -80,6 +86,8 @@ Every educational blueprint should meet the following standards:
 - Mixing too many patterns or creating confusing architecture.
 - Hiding important complexity or trade-offs.
 - Using outdated patterns that contradict current standards.
+- Promotional language inside Reference or Explanation pages.
+- "Private during development" or 🚧 markers on public branches.
 
 ---
 
@@ -87,6 +95,9 @@ Every educational blueprint should meet the following standards:
 
 Educational blueprints should be viewed as **practical demonstrations** of the standards codex. They should reference and align with:
 
+- [PEDAGOGY-4-TIER-STANDARD.md](PEDAGOGY-4-TIER-STANDARD.md)
+- [DIATAXIS-DOCUMENTATION-SPEC.md](DIATAXIS-DOCUMENTATION-SPEC.md)
+- [AI-VERIFICATION-POLICY.md](AI-VERIFICATION-POLICY.md)
 - UI/UX Design pillar
 - Scaffolds & Boilerplates standards
 - Documentation Standards
@@ -99,7 +110,7 @@ Educational blueprints should be viewed as **practical demonstrations** of the s
 
 ## Governance
 
-- New blueprints submitted to the catalog should be reviewed against these quality standards.
+- New blueprints submitted to the catalog should be reviewed against these quality standards and the Academic Readiness Scorecard.
 - Significant updates to existing blueprints should maintain or improve alignment.
 - Feedback from blueprint usage should be used to improve both the blueprints and the standards themselves.
 

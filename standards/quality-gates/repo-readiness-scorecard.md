@@ -4,7 +4,7 @@
 
 *Part of the Pixel Journey Standards Codex*
 
-For educational repositories, also use the [Academic Readiness Scorecard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md) and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
+For educational repositories, also use the [Academic Readiness Scorecard](../educational-blueprints/PEDAGOGY-4-TIER-STANDARD.md), the [DTU rigor bar](../educational-blueprints/educational-rigor-and-dtu-bar.md), and the [AI Verification Policy](AI-VERIFICATION-POLICY.md).
 
 Reusable callers: [.github/workflows/reusable-org-compliance.yml](../../.github/workflows/reusable-org-compliance.yml). Alcor v3 and bridge scope: [ALCOR-API-AND-BRIDGE.md](ALCOR-API-AND-BRIDGE.md).
 
@@ -14,7 +14,7 @@ Reusable callers: [.github/workflows/reusable-org-compliance.yml](../../.github/
 
 Before opening a PR or releasing significant work, honestly score your repo/package against these criteria.
 
-**Target**: ≥ 85/100 with no critical (0-point) gaps.
+**Target**: ≥ 85/100 with no critical (0-point) gaps, and no denylist hit below.
 
 ---
 
@@ -24,6 +24,25 @@ Before opening a PR or releasing significant work, honestly score your repo/pack
 - **2** = Good / Mostly meets the standard with minor gaps
 - **1** = Partial / Significant room for improvement
 - **0** = Missing or critically insufficient (blocks release)
+
+---
+
+## Release blockers (outside the 100 points)
+
+Any one of these blocks a public release even if the numeric score is 100:
+
+| Blocker | Fail condition |
+| --- | --- |
+| License | No root `LICENSE` (MIT or Apache-2.0) |
+| Honesty | README claims mainnet threshold signing, live broadcast, or a private-preview status that is no longer true |
+| Dependency denylist | `package.json` or `Cargo.toml` newly depends on `eosjs`, `anchor-link`, `ual` / universal-authenticator-library, or the unscoped npm package `atomicassets` |
+| Invented SDK | A doc names a package or method that is not imported and not in the lockfile |
+| Entropy overclaim | Copy says a transaction hash or `orng.wax` output is an MPC nonce, or that TX-plus-block entropy is safe for value-bearing prizes |
+| Public noise | A heading or status line contains `Private during development` |
+
+The denylist is for **new** dependencies. A zero-dependency educational codec does not fail it. Pinning `@wharfkit/*` or `@atomichub/*` is allowed only at a version the lockfile actually contains.
+
+Do not hardcode a "current" solc or `@solana/kit` version in this scorecard. Name the version the repo installed, and verify it on the day of the PR.
 
 ---
 
@@ -121,11 +140,13 @@ See [Secure Vault Patterns](../engineering/recommended-secure-vault-patterns.md)
 
 **Total Score**: ___ / 100
 
-**Critical Gaps (any 0s)**: 
+**Critical Gaps (any 0s)**:
+
+**Denylist hits**:
 
 **Overall Assessment**:
 
-- Ready for release / PR? 
+- Ready for release / PR?
 - Major areas to improve before next release:
 
 ---

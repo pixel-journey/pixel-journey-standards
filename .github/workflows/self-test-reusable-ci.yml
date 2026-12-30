@@ -26,3 +26,15 @@ jobs:
       contract-name: sample
       determinism-check: true
       artifact-name: contract-sample-artifacts
+
+  contract-sample-extra:
+    name: Contract fixture with extra includes and CDT flags
+    uses: ./.github/workflows/reusable-antelope-contract-compile.yml
+    with:
+      working-directory: fixtures/contract-extra-sample
+      source-glob: contracts/src/*.cpp
+      contract-name: samplex
+      determinism-check: true
+      extra_include_dirs: shared
+      cdt_system_includes: true
+      artifact-name: contract-extra-sample-artifacts

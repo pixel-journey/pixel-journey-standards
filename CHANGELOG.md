@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Reusable Node CI and Antelope contract-compile workflows, caller templates, adoption notes, and fixture self-test
 - New `scaffolds-and-boilerplates/` section with alignment documents for the templates repository
 - New `marketing-press-graphics/` pillar (Visual Assets, Brand Voice, Press Kit, AI Generated Content)
 - `standards-roadmap-and-evolution.md` capstone document

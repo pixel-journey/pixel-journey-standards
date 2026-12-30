@@ -1,0 +1,195 @@
+name: Reusable Antelope contract compile
+
+# Compiles Antelope/WAX contracts with the digest-pinned WAX CDT image proven
+# green in pixel-journey/px-antelope-contract-template and
+# pixel-journey/px-ci-cdt-deterministic-compiler.
+#
+# Checkout stays on the GitHub-hosted runner. This image ships cdt-cpp 4.1.0
+# and has no git or Node, so actions/checkout cannot run inside it.
+# The published image omits libz3.so.4 (clang) and libxml2.so.2 (wasm-ld).
+#
+# A repository that calls this workflow claims it has contracts. If the
+# configured sources are missing or produce no wasm/abi, the job fails.
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Directory that contains the contract tree. Defaults to the repository root.
+        type: string
+        default: "."
+      source-glob:
+        description: Glob of contract translation units, relative to working-directory.
+        type: string
+        default: contracts/src/*.cpp
+      include-dirs:
+        description: Space-separated include directories, relative to working-directory. Missing directories are omitted.
+        type: string
+        default: contracts/include include
+      contract-name:
+        description: Wasm/ABI basename and cdt-cpp -contract value. Empty derives the name from a single source file.
+        type: string
+        default: ""
+      determinism-check:
+        description: Compile twice and fail if wasm or abi bytes differ.
+        type: boolean
+        default: true
+      artifact-name:
+        description: Name of the uploaded wasm/abi artifact.
+        type: string
+        default: compiled-contract-artifacts
+
+permissions:
+  contents: read
+
+env:
+  CDT_IMAGE: waxteam/cdt:v5.0.3wax02-v4.1.0@sha256:2408eacffecc3774a2157da22b9a0388d6b86e6d70d3e212c0aa78a86877346a
+  CDT_DIGEST: sha256:2408eacffecc3774a2157da22b9a0388d6b86e6d70d3e212c0aa78a86877346a
+
+jobs:
+  compile:
+    name: Compile contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve contract paths
+        id: paths
+        env:
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
+          SOURCE_GLOB: ${{ inputs.source-glob }}
+          CONTRACT_NAME: ${{ inputs.contract-name }}
+        run: |
+          set -euo pipefail
+          wd="${WORKING_DIRECTORY}"
+          wd="${wd#./}"
+          if [ -z "$wd" ]; then
+            wd="."
+          fi
+          if [ ! -d "$wd" ]; then
+            echo "::error::working-directory '$wd' does not exist."
+            exit 1
+          fi
+          echo "workdir=$wd" >> "$GITHUB_OUTPUT"
+          if [ "$wd" = "." ]; then
+            echo "docker_workdir=/work" >> "$GITHUB_OUTPUT"
+            echo "artifact_glob=build" >> "$GITHUB_OUTPUT"
+          else
+            echo "docker_workdir=/work/${wd}" >> "$GITHUB_OUTPUT"
+            echo "artifact_glob=${wd}/build" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Resolved contract root: $wd"
+          echo "Source glob: ${SOURCE_GLOB}"
+          if [ -n "${CONTRACT_NAME}" ]; then
+            echo "Requested contract name: ${CONTRACT_NAME}"
+          fi
+
+      - name: Pull pinned CDT image
+        run: |
+          set -euo pipefail
+          docker pull "$CDT_IMAGE"
+          pulled="$(docker image inspect --format '{{index .RepoDigests 0}}' "$CDT_IMAGE")"
+          echo "pulled $pulled"
+          echo "$pulled" | grep -F "$CDT_DIGEST"
+
+      - name: Compile contracts
+        env:
+          WORKDIR: ${{ steps.paths.outputs.workdir }}
+          DOCKER_WORKDIR: ${{ steps.paths.outputs.docker_workdir }}
+          SOURCE_GLOB: ${{ inputs.source-glob }}
+          INCLUDE_DIRS: ${{ inputs.include-dirs }}
+          CONTRACT_NAME: ${{ inputs.contract-name }}
+          DETERMINISM_CHECK: ${{ inputs.determinism-check }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${WORKDIR}/build"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE":/work \
+            -w "$DOCKER_WORKDIR" \
+            -e SOURCE_GLOB \
+            -e INCLUDE_DIRS \
+            -e CONTRACT_NAME \
+            -e DETERMINISM_CHECK \
+            "$CDT_IMAGE" \
+            bash -lc '
+              set -euo pipefail
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libz3-4 libxml2 >/dev/null
+              shopt -s nullglob
+              sources=( ${SOURCE_GLOB} )
+              if [ ${#sources[@]} -eq 0 ]; then
+                echo "This repository called the contract compile workflow, but no sources matched ${SOURCE_GLOB}."
+                echo "A repository that claims contracts must compile at least one translation unit."
+                exit 1
+              fi
+              echo "Sources:"
+              printf "  %s\n" "${sources[@]}"
+
+              name="${CONTRACT_NAME}"
+              if [ -z "$name" ]; then
+                if [ ${#sources[@]} -ne 1 ]; then
+                  echo "Multiple contract sources matched; set contract-name so the wasm basename matches CONTRACT."
+                  exit 1
+                fi
+                base="$(basename "${sources[0]}")"
+                name="${base%.cpp}"
+              fi
+              echo "Contract name: ${name}"
+
+              includes=()
+              for dir in ${INCLUDE_DIRS}; do
+                if [ -d "$dir" ]; then
+                  includes+=(-I "./${dir}")
+                fi
+              done
+
+              compile() {
+                local out="$1"
+                mkdir -p "$out"
+                cdt-cpp "${includes[@]}" \
+                  -O3 -Wall -Wextra -Werror -Wno-unused-parameter --abigen \
+                  -contract "${name}" \
+                  "${sources[@]}" \
+                  -o "${out}/${name}.wasm"
+                test -s "${out}/${name}.wasm"
+                test -s "${out}/${name}.abi"
+              }
+
+              compile build/pass-a
+              if [ "${DETERMINISM_CHECK}" = "true" ]; then
+                compile build/pass-b
+              fi
+              printf "%s\n" "${name}" > build/contract-name.txt
+            '
+
+      - name: Verify outputs and print SHA-256
+        env:
+          WORKDIR: ${{ steps.paths.outputs.workdir }}
+          DETERMINISM_CHECK: ${{ inputs.determinism-check }}
+        run: |
+          set -euo pipefail
+          cd "$WORKDIR"
+          name="$(cat build/contract-name.txt)"
+          test -s "build/pass-a/${name}.wasm"
+          test -s "build/pass-a/${name}.abi"
+          if [ "$DETERMINISM_CHECK" = "true" ]; then
+            test -s "build/pass-b/${name}.wasm"
+            test -s "build/pass-b/${name}.abi"
+            cmp "build/pass-a/${name}.wasm" "build/pass-b/${name}.wasm"
+            cmp "build/pass-a/${name}.abi" "build/pass-b/${name}.abi"
+            echo "Determinism check passed: pass-a and pass-b wasm/abi bytes match."
+          fi
+          cp "build/pass-a/${name}.wasm" "build/pass-a/${name}.abi" build/
+          sha256sum "build/${name}.wasm" "build/${name}.abi" | tee build/SHA256SUMS.txt
+          cat build/SHA256SUMS.txt
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: |
+            ${{ steps.paths.outputs.artifact_glob }}/*.wasm
+            ${{ steps.paths.outputs.artifact_glob }}/*.abi
+            ${{ steps.paths.outputs.artifact_glob }}/SHA256SUMS.txt
+          if-no-files-found: error

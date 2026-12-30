@@ -88,6 +88,7 @@ The standards are organized into clear pillars. Start with the documents most re
 ### 12. Templates & Practical Tools
 - `templates/new-readme-template.md` — Ready-to-use README template
 - `templates/new-package-scaffold-checklist.md` — Checklist for starting new packages
+- `ADOPTING-CI.md` — How to adopt reusable Node and contract CI
 - `.github/PULL_REQUEST_TEMPLATE.md` — PR template that references the standards
 
 ---

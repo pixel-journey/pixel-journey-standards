@@ -57,6 +57,8 @@ Do not name a university in this codex or in a public quest. The tier labels are
 
 Strategy, UI/UX, marketing, scaffolds, educational blueprints, engineering foundations, quality tools, and ecosystem notes. The index is `standards/README.md`.
 
+Reusable GitHub Actions live in `.github/workflows/`. Node CI and Antelope contract compile are documented in `ADOPTING-CI.md`. Copy `templates/ci-caller-node.yml` or `templates/ci-caller-contract.yml` into a caller repository.
+
 ---
 
 *Built for the Pixel Journey organization and the broader Antelope ecosystem.*

@@ -1,0 +1,28 @@
+name: Self-test reusable CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node-sample:
+    name: Node fixture
+    uses: ./.github/workflows/reusable-node-ci.yml
+    with:
+      node-version: "22"
+      working-directory: fixtures/node-sample
+
+  contract-sample:
+    name: Contract fixture
+    uses: ./.github/workflows/reusable-antelope-contract-compile.yml
+    with:
+      working-directory: fixtures/contract-sample
+      source-glob: contracts/src/*.cpp
+      contract-name: sample
+      determinism-check: true
+      artifact-name: contract-sample-artifacts

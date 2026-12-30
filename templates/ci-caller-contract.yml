@@ -1,0 +1,20 @@
+# Copy to .github/workflows/contract.yml in a repository that ships Antelope contracts.
+# Pin to @v1 once that tag exists. Until then, @main is the current line.
+# A commit SHA is the most stable pin.
+name: Contract compile
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    uses: pixel-journey/pixel-journey-standards/.github/workflows/reusable-antelope-contract-compile.yml@main
+    with:
+      working-directory: "."
+      source-glob: contracts/src/*.cpp
+      determinism-check: true

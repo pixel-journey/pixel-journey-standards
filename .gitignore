@@ -1,0 +1,4 @@
+node_modules/
+dist/
+fixtures/node-sample/node_modules/
+fixtures/node-sample/dist/

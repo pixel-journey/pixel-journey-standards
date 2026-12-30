@@ -1,0 +1,16 @@
+{
+  "name": "node-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture package that proves reusable-node-ci.yml with typecheck, test, and build.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^5.1.2"
+  }
+}

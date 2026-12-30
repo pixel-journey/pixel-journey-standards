@@ -1,0 +1,240 @@
+name: Reusable Node CI
+
+# Honest Node/TypeScript CI for Pixel Journey repositories.
+# Each of typecheck, lint, test, and build runs only when that script exists
+# in package.json. A missing test script fails the job unless the caller
+# opts out with allow-missing-tests and a non-empty missing-tests-reason.
+# No || true, no continue-on-error, no npm install fallback.
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: Node.js version for actions/setup-node.
+        type: string
+        default: "22"
+      working-directory:
+        description: Directory that contains package.json and package-lock.json.
+        type: string
+        default: "."
+      typecheck-script:
+        description: package.json script name for typecheck. Skipped when absent.
+        type: string
+        default: typecheck
+      lint-script:
+        description: package.json script name for lint. Skipped when absent.
+        type: string
+        default: lint
+      test-script:
+        description: package.json script name for tests.
+        type: string
+        default: test
+      build-script:
+        description: package.json script name for build. Skipped when absent.
+        type: string
+        default: build
+      run-typecheck:
+        description: When true, run the typecheck script if it exists.
+        type: boolean
+        default: true
+      run-lint:
+        description: When true, run the lint script if it exists.
+        type: boolean
+        default: true
+      run-test:
+        description: When true, run the test script. A missing test script fails unless allow-missing-tests is set with a reason.
+        type: boolean
+        default: true
+      run-build:
+        description: When true, run the build script if it exists.
+        type: boolean
+        default: true
+      allow-missing-tests:
+        description: Explicit opt-out when package.json has no test script. Requires missing-tests-reason. Does not skip tests when a test script exists.
+        type: boolean
+        default: false
+      missing-tests-reason:
+        description: Required documented reason when allow-missing-tests is true or run-test is false.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Node CI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve package paths
+        id: paths
+        working-directory: .
+        env:
+          WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        run: |
+          set -euo pipefail
+          wd="${WORKING_DIRECTORY}"
+          wd="${wd#./}"
+          if [ -z "$wd" ]; then
+            wd="."
+          fi
+          if [ ! -d "$wd" ]; then
+            echo "::error::working-directory '$wd' does not exist."
+            exit 1
+          fi
+          if [ ! -f "$wd/package.json" ]; then
+            echo "::error::No package.json in '$wd'. Node CI requires a package.json and a committed package-lock.json."
+            exit 1
+          fi
+          if [ ! -f "$wd/package-lock.json" ]; then
+            echo "::error::No package-lock.json in '$wd'. Commit a lockfile and use npm ci. npm install is not a fallback."
+            exit 1
+          fi
+          if [ "$wd" = "." ]; then
+            echo "lockfile=package-lock.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "lockfile=${wd}/package-lock.json" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Resolved package root: $wd"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ steps.paths.outputs.lockfile }}
+
+      - name: Install with npm ci
+        run: npm ci
+
+      - name: Decide which scripts to run
+        id: scripts
+        env:
+          TYPECHECK_SCRIPT: ${{ inputs.typecheck-script }}
+          LINT_SCRIPT: ${{ inputs.lint-script }}
+          TEST_SCRIPT: ${{ inputs.test-script }}
+          BUILD_SCRIPT: ${{ inputs.build-script }}
+          RUN_TYPECHECK: ${{ inputs.run-typecheck }}
+          RUN_LINT: ${{ inputs.run-lint }}
+          RUN_TEST: ${{ inputs.run-test }}
+          RUN_BUILD: ${{ inputs.run-build }}
+          ALLOW_MISSING_TESTS: ${{ inputs.allow-missing-tests }}
+          MISSING_TESTS_REASON: ${{ inputs.missing-tests-reason }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("fs");
+
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          const scripts = pkg.scripts && typeof pkg.scripts === "object" ? pkg.scripts : {};
+
+          const names = {
+            typecheck: process.env.TYPECHECK_SCRIPT,
+            lint: process.env.LINT_SCRIPT,
+            test: process.env.TEST_SCRIPT,
+            build: process.env.BUILD_SCRIPT,
+          };
+
+          const enabled = {
+            typecheck: process.env.RUN_TYPECHECK === "true",
+            lint: process.env.RUN_LINT === "true",
+            test: process.env.RUN_TEST === "true",
+            build: process.env.RUN_BUILD === "true",
+          };
+
+          const allowMissingTests = process.env.ALLOW_MISSING_TESTS === "true";
+          const reason = (process.env.MISSING_TESTS_REASON || "").trim();
+
+          function hasScript(name) {
+            return typeof scripts[name] === "string" && scripts[name].trim() !== "";
+          }
+
+          function setOutput(key, value) {
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
+          }
+
+          for (const key of ["typecheck", "lint", "build"]) {
+            const scriptName = names[key];
+            const present = hasScript(scriptName);
+            const run = enabled[key] && present;
+            setOutput(`run_${key}`, run ? "true" : "false");
+            if (!enabled[key]) {
+              console.log(`${key}: skipped because run-${key} is false.`);
+            } else if (!present) {
+              console.log(`${key}: skipped because package.json has no "${scriptName}" script.`);
+            } else {
+              console.log(`${key}: will run npm run ${scriptName}.`);
+            }
+          }
+
+          const testScript = names.test;
+          const hasTest = hasScript(testScript);
+
+          if (!enabled.test || allowMissingTests) {
+            if (!reason) {
+              console.log(
+                "::error::Skipping tests requires a documented missing-tests-reason. Silent passes are not allowed."
+              );
+              process.exit(1);
+            }
+          }
+
+          if (!enabled.test) {
+            if (hasTest) {
+              console.log(
+                `test: skipped by run-test=false. Reason: ${reason}`
+              );
+            } else {
+              console.log(
+                `test: skipped because package.json has no "${testScript}" script. Reason: ${reason}`
+              );
+            }
+            setOutput("run_test", "false");
+            process.exit(0);
+          }
+
+          if (!hasTest) {
+            if (allowMissingTests) {
+              console.log(
+                `test: opted out because package.json has no "${testScript}" script. Reason: ${reason}`
+              );
+              setOutput("run_test", "false");
+              process.exit(0);
+            }
+            console.log(
+              `::error::No "${testScript}" script in package.json. Add a real test script, or set allow-missing-tests: true and missing-tests-reason to a documented reason. Silent passes are not allowed.`
+            );
+            process.exit(1);
+          }
+
+          if (allowMissingTests) {
+            console.log(
+              `test: allow-missing-tests is set, but package.json has a "${testScript}" script, so tests will still run.`
+            );
+          }
+
+          console.log(`test: will run npm run ${testScript}.`);
+          setOutput("run_test", "true");
+          NODE
+
+      - name: Typecheck
+        if: steps.scripts.outputs.run_typecheck == 'true'
+        run: npm run "${{ inputs.typecheck-script }}"
+
+      - name: Lint
+        if: steps.scripts.outputs.run_lint == 'true'
+        run: npm run "${{ inputs.lint-script }}"
+
+      - name: Test
+        if: steps.scripts.outputs.run_test == 'true'
+        run: npm run "${{ inputs.test-script }}"
+
+      - name: Build
+        if: steps.scripts.outputs.run_build == 'true'
+        run: npm run "${{ inputs.build-script }}"

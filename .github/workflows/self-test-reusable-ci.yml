@@ -36,5 +36,5 @@ jobs:
       contract-name: samplex
       determinism-check: true
       extra_include_dirs: shared
-      extra_cdt_flags: -isystem/usr/local/cdt/include/eosiolib/contracts
+      cdt_system_includes: true
       artifact-name: contract-extra-sample-artifacts

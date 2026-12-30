@@ -42,6 +42,10 @@ on:
         description: Optional space-separated additional cdt-cpp flags, appended after the standard compiler flags.
         type: string
         default: ""
+      cdt_system_includes:
+        description: Optional. When true, compile with CDT toolchain headers as -isystem. Warnings in contract code remain errors.
+        type: boolean
+        default: false
       artifact-name:
         description: Name of the uploaded wasm/abi artifact.
         type: string
@@ -109,6 +113,7 @@ jobs:
           INCLUDE_DIRS: ${{ inputs.include-dirs }}
           EXTRA_INCLUDE_DIRS: ${{ inputs.extra_include_dirs }}
           EXTRA_CDT_FLAGS: ${{ inputs.extra_cdt_flags }}
+          CDT_SYSTEM_INCLUDES: ${{ inputs.cdt_system_includes }}
           CONTRACT_NAME: ${{ inputs.contract-name }}
           DETERMINISM_CHECK: ${{ inputs.determinism-check }}
         run: |
@@ -123,6 +128,7 @@ jobs:
             -e DETERMINISM_CHECK \
             -e EXTRA_INCLUDE_DIRS \
             -e EXTRA_CDT_FLAGS \
+            -e CDT_SYSTEM_INCLUDES \
             "$CDT_IMAGE" \
             bash -lc '
               set -euo pipefail
@@ -175,6 +181,39 @@ jobs:
                 esac
                 extra_args+=("$flag")
               done
+
+              if [ "${CDT_SYSTEM_INCLUDES:-false}" = "true" ]; then
+                # cdt-cpp always adds its own headers with -I, which clang searches
+                # before an additional -isystem. Wrap clang-9 inside this disposable
+                # container and rewrite only the CDT eosiolib include directories.
+                cdt_bin="$(dirname "$(readlink -f "$(command -v cdt-cpp)")")"
+                test -d "$cdt_bin/../include/eosiolib/contracts"
+                test -e "$cdt_bin/clang-9"
+                test ! -e "$cdt_bin/clang-9-cdt-original"
+                wrapper="$cdt_bin/clang-9-cdt-wrapper"
+                : > "$wrapper"
+                printf "%s\n" "#!/usr/bin/env bash" >> "$wrapper"
+                printf "%s\n" "set -euo pipefail" >> "$wrapper"
+                printf "%s\n" "bin=\"\$(dirname \"\$0\")\"" >> "$wrapper"
+                printf "%s\n" "inc=\"\$(readlink -f \"\$bin/../include\")\"" >> "$wrapper"
+                printf "%s\n" "args=()" >> "$wrapper"
+                printf "%s\n" "for arg in \"\$@\"; do" >> "$wrapper"
+                printf "%s\n" "  matched=false" >> "$wrapper"
+                printf "%s\n" "  for sub in capi core contracts native; do" >> "$wrapper"
+                printf "%s\n" "    if [ \"\$arg\" = \"-I\$bin/../include/eosiolib/\$sub\" ] || [ \"\$arg\" = \"-I\$inc/eosiolib/\$sub\" ]; then" >> "$wrapper"
+                printf "%s\n" "      args+=(-isystem \"\$inc/eosiolib/\$sub\")" >> "$wrapper"
+                printf "%s\n" "      matched=true" >> "$wrapper"
+                printf "%s\n" "      break" >> "$wrapper"
+                printf "%s\n" "    fi" >> "$wrapper"
+                printf "%s\n" "  done" >> "$wrapper"
+                printf "%s\n" "  if [ \"\$matched\" = false ]; then args+=(\"\$arg\"); fi" >> "$wrapper"
+                printf "%s\n" "done" >> "$wrapper"
+                printf "%s\n" "exec -a clang-9 \"\$bin/clang-9-cdt-original\" \"\${args[@]}\"" >> "$wrapper"
+                chmod +x "$wrapper"
+                mv "$cdt_bin/clang-9" "$cdt_bin/clang-9-cdt-original"
+                mv "$wrapper" "$cdt_bin/clang-9"
+                echo "CDT headers enabled as system includes: $cdt_bin/../include/eosiolib"
+              fi
 
               compile() {
                 local out="$1"

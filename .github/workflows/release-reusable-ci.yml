@@ -1,0 +1,37 @@
+name: Tag reusable CI release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: New immutable tag to create
+        required: true
+        type: string
+      commit:
+        description: Full commit SHA on main to tag
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create immutable tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          git check-ref-format "refs/tags/$RELEASE_TAG"
+          git merge-base --is-ancestor "$RELEASE_COMMIT" origin/main
+          git tag "$RELEASE_TAG" "$RELEASE_COMMIT"
+          git push origin "refs/tags/$RELEASE_TAG"

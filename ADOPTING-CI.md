@@ -40,6 +40,8 @@ Optional contract inputs, both empty by default:
 - `extra_include_dirs`: additional space-separated include directories, relative to `working-directory`. Each directory must exist.
 - `extra_cdt_flags`: additional space-separated flags for `cdt-cpp`, applied to both compilation passes. Document any warning override with a comment in the caller.
 
+- `cdt_system_includes`: optional boolean, default `false`. When `true`, CDT's own `eosiolib` headers are passed to clang as `-isystem`. Passing `-isystem` directly to `cdt-cpp` is not sufficient because `cdt-cpp` also adds those directories with `-I`. Warnings in the contract's own code remain errors.
+
 ## No-fallback rule
 
 Reusable CI in this repo does not use `|| true`, `continue-on-error`, skipped required checks, or `npm ci || npm install`. A failed typecheck, lint, test, build, or compile fails the caller. Optional scripts that are absent from `package.json` are skipped in the log; they are not treated as a pass of a check that never ran, except for tests.

@@ -34,6 +34,14 @@ on:
         description: Compile twice and fail if wasm or abi bytes differ.
         type: boolean
         default: true
+      extra_include_dirs:
+        description: Optional space-separated additional include directories, relative to working-directory. Every listed directory must exist.
+        type: string
+        default: ""
+      extra_cdt_flags:
+        description: Optional space-separated additional cdt-cpp flags, appended after the standard compiler flags.
+        type: string
+        default: ""
       artifact-name:
         description: Name of the uploaded wasm/abi artifact.
         type: string
@@ -99,6 +107,8 @@ jobs:
           DOCKER_WORKDIR: ${{ steps.paths.outputs.docker_workdir }}
           SOURCE_GLOB: ${{ inputs.source-glob }}
           INCLUDE_DIRS: ${{ inputs.include-dirs }}
+          EXTRA_INCLUDE_DIRS: ${{ inputs.extra_include_dirs }}
+          EXTRA_CDT_FLAGS: ${{ inputs.extra_cdt_flags }}
           CONTRACT_NAME: ${{ inputs.contract-name }}
           DETERMINISM_CHECK: ${{ inputs.determinism-check }}
         run: |
@@ -111,6 +121,8 @@ jobs:
             -e INCLUDE_DIRS \
             -e CONTRACT_NAME \
             -e DETERMINISM_CHECK \
+            -e EXTRA_INCLUDE_DIRS \
+            -e EXTRA_CDT_FLAGS \
             "$CDT_IMAGE" \
             bash -lc '
               set -euo pipefail
@@ -144,11 +156,32 @@ jobs:
                 fi
               done
 
+              extra_args=()
+              read -r -a extra_inc_dirs <<< "${EXTRA_INCLUDE_DIRS:-}"
+              for dir in "${extra_inc_dirs[@]+"${extra_inc_dirs[@]}"}"; do
+                if [ ! -d "$dir" ]; then
+                  echo "extra_include_dirs directory $dir does not exist."
+                  exit 1
+                fi
+                extra_args+=(-I "./${dir}")
+              done
+              read -r -a extra_flag_list <<< "${EXTRA_CDT_FLAGS:-}"
+              for flag in "${extra_flag_list[@]+"${extra_flag_list[@]}"}"; do
+                case "$flag" in
+                  -w|-Wno-error)
+                    echo "extra_cdt_flags must not disable all warnings or all warnings-as-errors: $flag"
+                    exit 1
+                    ;;
+                esac
+                extra_args+=("$flag")
+              done
+
               compile() {
                 local out="$1"
                 mkdir -p "$out"
                 cdt-cpp "${includes[@]}" \
                   -O3 -Wall -Wextra -Werror -Wno-unused-parameter --abigen \
+                  "${extra_args[@]+"${extra_args[@]}"}" \
                   -contract "${name}" \
                   "${sources[@]}" \
                   -o "${out}/${name}.wasm"
